@@ -1,0 +1,92 @@
+MADRASAOS: START HERE
+=====================
+
+This folder has the whole MadrasaOS app. All the madrasa's data will be saved in
+YOUR OWN free Supabase account. Nobody else (including the person who built it)
+can see it.
+
+You need:
+  - A computer (Windows or Mac) with internet
+  - Node.js version 18 or newer: download the "LTS" version from https://nodejs.org
+    and install it (just click Next until it finishes)
+
+
+STEP 1: OPEN A TERMINAL IN THIS FOLDER
+--------------------------------------
+  Windows: open this folder, click the address bar at the top, type  cmd
+           and press Enter.
+  Mac:     right-click this folder and choose "New Terminal at Folder".
+           (If you don't see it: open Terminal, type  cd  and a space, drag
+           this folder onto the window, press Enter.)
+
+
+STEP 2: INSTALL (one time, about 1 minute)
+------------------------------------------
+  Type this and press Enter:
+
+      npm install
+
+
+STEP 3: SET UP YOUR OWN DATABASE
+--------------------------------
+  Type this and press Enter:
+
+      npm run setup
+
+  It asks a few questions:
+  1. A Supabase access token.
+     Sign up free at https://supabase.com, then open
+     https://supabase.com/dashboard/account/tokens , click "Generate new token",
+     copy it and paste it into the terminal. It is not saved anywhere.
+  2. Choose "Create a new project for MadrasaOS".
+  3. Sample data: say yes if you want example students to try things out.
+  4. The admin's email, name and password. WRITE THESE DOWN.
+     The setup tests the login and prints it for you.
+  5. The madrasa's name.
+  6. Which AI to use for Urdu messages:
+       Gemini = free (key from https://aistudio.google.com/apikey).
+                Use it only with test data, because Google may read what is
+                sent on the free plan.
+       None   = everything still works; messages use ready-made Urdu templates.
+
+  When it finishes, the website is built in the "dist" folder.
+
+
+STEP 4: TRY IT ON THIS COMPUTER
+-------------------------------
+      npm run dev
+
+  Then open  http://localhost:5180  in your browser and sign in with the admin
+  email and password from step 3. Press Ctrl+C in the terminal to stop it.
+
+
+STEP 5: PUT IT ONLINE (so staff can use their phones)
+-----------------------------------------------------
+  1. Open https://app.netlify.com/drop and sign in (free).
+  2. Drag the "dist" folder onto the page.
+  3. Netlify gives you a web address. Share it with your staff.
+
+
+ADDING STAFF
+------------
+  Sign in as admin, open the Staff page, click "Add staff member", and give them
+  a role: Teacher (attendance and Hifz) or Accountant (fees and funds).
+  If someone forgets their password, the admin sets a new one on the Staff page.
+  If the ADMIN forgets their password, run  npm run setup  again.
+
+
+SEEING THE DATA
+---------------
+  Go to https://supabase.com/dashboard, open your project, and click
+  "Table Editor" on the left. Every table (students, attendance, fees,
+  donations, ...) is shown like a spreadsheet.
+  Be careful: you can also edit and delete rows there.
+
+
+PROBLEMS?
+---------
+  - "npm is not recognized" / "command not found": install Node.js (see top),
+    then close and reopen the terminal.
+  - Running  npm run setup  again is safe. It skips steps that are already done.
+  - After any change to the app, run  npm run build  and drag "dist" onto the
+    same Netlify site again.

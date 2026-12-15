@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MadrasaOS: records for madaris in Pakistan</title>
+    <meta name="description" content="Students, attendance, Hifz, fees and Zakat/Lillah/Sadaqah funds for a madrasa, on a phone, in Urdu or English." />
+    <meta name="theme-color" content="#1F5C99" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --surface: #ffffff;
+        --text: #1f2328;
+        --muted: #5c636e;
+        --border: #d5d9df;
+        --accent: #1f5c99;
+        --accent-hover: #194c80;
+        --accent-soft: #e9f0f8;
+        --radius: 6px;
+        --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--surface);
+        color: var(--text);
+        font: 400 16px/1.6 var(--font);
+      }
+      a {
+        color: var(--accent);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.25;
+        margin: 0 0 0.5em;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: clamp(28px, 4.5vw, 40px);
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      p {
+        margin: 0 0 1em;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .urdu {
+        font-family: 'Noto Nastaliq Urdu', serif;
+        line-height: 2;
+      }
+
+      /* header */
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 18px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      nav a:not(.btn) {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 15px;
+      }
+      nav a:not(.btn):hover {
+        color: var(--text);
+      }
+      @media (max-width: 640px) {
+        nav a:not(.btn) {
+          display: none;
+        }
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font: 600 15px var(--font);
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: #f6f7f9;
+      }
+      .btn.p {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .btn.p:hover {
+        background: var(--accent-hover);
+      }
+
+      /* hero */
+      .hero {
+        padding: 56px 0 40px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-grid {
+        display: grid;
+        gap: 36px;
+        align-items: center;
+      }
+      @media (min-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 5fr 7fr;
+        }
+      }
+      .hero p.lead {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 34em;
+      }
+      .hero .urdu {
+        font-size: 20px;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .shot {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+
+      section {
+        padding: 56px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      section > .wrap > p.intro {
+        color: var(--muted);
+        max-width: 40em;
+        margin-bottom: 28px;
+      }
+
+      /* features */
+      .features {
+        display: grid;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      @media (min-width: 640px) {
+        .features {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (min-width: 960px) {
+        .features {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+      }
+      .features div {
+        background: var(--surface);
+        padding: 20px;
+      }
+      .features p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* two columns with picture */
+      .split {
+        display: grid;
+        gap: 32px;
+        align-items: center;
+      }
+      @media (min-width: 900px) {
+        .split {
+          grid-template-columns: 1fr 1fr;
+        }
+        .split.phone {
+          grid-template-columns: 2fr 1fr;
+        }
+      }
+      .split .shot.phone-shot {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+      ul.checks {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      ul.checks li {
+        padding: 10px 0 10px 28px;
+        border-top: 1px solid var(--border);
+        position: relative;
+      }
+      ul.checks li:first-child {
+        border-top: 0;
+      }
+      ul.checks li::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 17px;
+        width: 12px;
+        height: 7px;
+        border-left: 2px solid var(--accent);
+        border-bottom: 2px solid var(--accent);
+        transform: rotate(-45deg);
+      }
+
+      /* steps */
+      ol.steps {
+        list-style: none;
+        counter-reset: s;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 900px) {
+        ol.steps {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      ol.steps li {
+        counter-increment: s;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      ol.steps li::before {
+        content: counter(s);
+        display: inline-grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      ol.steps p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      footer {
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#">
+          <img src="favicon.svg" width="32" height="32" alt="" />
+          MadrasaOS
+        </a>
+        <nav aria-label="Main">
+          <a href="#features">Features</a>
+          <a href="#data">Your data</a>
+          <a href="#start">Getting started</a>
+          <a class="btn p" data-demo href="#">Try the demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1>Madrasa records, kept properly, on a phone.</h1>
+            <p class="urdu" lang="ur" dir="rtl">مدرسہ کا نظام، آسان</p>
+            <p class="lead">Students, attendance, Hifz progress, monthly fees and Zakat, Lillah and Sadaqah funds in one place. For small and medium madaris in Pakistan, in Urdu or English.</p>
+            <div class="actions">
+              <a class="btn p" data-demo href="#">Try the demo</a>
+              <a class="btn" href="#start">How to start</a>
+            </div>
+            <p class="note">The demo uses made-up sample data and needs no sign-up.</p>
+          </div>
+          <div class="shot">
+            <img src="img/dashboard.png" width="1280" height="900" alt="The MadrasaOS Today page: a list of the day's open work (attendance, Manzil, fees due), the ledger of each fund, fees collected this month and today's attendance." />
+          </div>
+        </div>
+      </div>
+
+      <section id="features">
+        <div class="wrap">
+          <h2>What it does</h2>
+          <p class="intro">Everything a madrasa office keeps in registers today, with the checks a register cannot do.</p>
+          <div class="features">
+            <div>
+              <h3>Students</h3>
+              <p>Hifz and Nazra students, classes, guardians' WhatsApp numbers, and who has left. Import a paper register from a photo.</p>
+            </div>
+            <div>
+              <h3>Attendance</h3>
+              <p>Present, absent or late for each class or prayer. Works without internet and uploads later.</p>
+            </div>
+            <div>
+              <h3>Hifz</h3>
+              <p>Sabaq, Sabqi and Manzil every day. A warning when a student has not recited Manzil for 7 days.</p>
+            </div>
+            <div>
+              <h3>Fees</h3>
+              <p>Monthly fees, vouchers with QR codes, and numbered receipts for cash, JazzCash, Easypaisa, Raast or bank payments.</p>
+            </div>
+            <div>
+              <h3>Funds</h3>
+              <p>Zakat, Lillah, Sadaqah and General kept separate. Spending more than a fund holds is refused. Records can't be quietly edited.</p>
+            </div>
+            <div>
+              <h3>Reports</h3>
+              <p>Monthly fund report and annual report, ready to print or save as PDF for the committee and donors.</p>
+            </div>
+            <div>
+              <h3>WhatsApp messages in Urdu</h3>
+              <p>Fee reminders, absence notices and Hifz progress for parents, written for you and sent from your own WhatsApp.</p>
+            </div>
+            <div>
+              <h3>Parent page</h3>
+              <p>Each family gets a private link showing their child's attendance, fees and Hifz. No app or password for parents.</p>
+            </div>
+            <div>
+              <h3>Staff roles</h3>
+              <p>Teachers see attendance and Hifz. The accountant sees fees and funds. The admin sees everything.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap split phone">
+          <div>
+            <h2>Made for the phone in the teacher's hand</h2>
+            <p class="muted">Teachers mark attendance and Hifz between lessons. The accountant records a fee as the parent pays. It works on any phone with a browser; nothing to install from an app store.</p>
+            <ul class="checks">
+              <li>Urdu screens, right to left, or English: each person chooses.</li>
+              <li>Attendance is saved on the phone when the internet drops.</li>
+              <li>Fee vouchers print several to a page.</li>
+            </ul>
+          </div>
+          <div class="shot phone-shot">
+            <img src="img/phone-fees.png" width="390" height="844" alt="The fees screen on a phone: amount collected, amount due, and each student's fee with WhatsApp and voucher buttons." />
+          </div>
+        </div>
+      </section>
+
+      <section id="data">
+        <div class="wrap split">
+          <div class="shot">
+            <img src="img/urdu-fees.png" width="1280" height="900" alt="The fees screen in Urdu, laid out right to left." />
+          </div>
+          <div>
+            <h2>Your data stays with your madrasa</h2>
+            <p class="muted">MadrasaOS runs on the madrasa's own account with Supabase, a database service. The records belong to the madrasa, not to the person who set it up.</p>
+            <ul class="checks">
+              <li>Each staff member signs in with their own email and password.</li>
+              <li>The database itself enforces who can see and change what, not just the screens.</li>
+              <li>Donations and expenses can't be edited or deleted. A mistake is voided with a written reason, by the admin.</li>
+              <li>Export students, fees and funds to Excel (CSV) at any time.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="start">
+        <div class="wrap">
+          <h2>Getting started</h2>
+          <p class="intro">A free Supabase account is enough for most madaris. The AI features are optional: Google Gemini (free tier, for test data) or Claude (paid). Without AI, messages use ready-made Urdu templates.</p>
+          <ol class="steps">
+            <li>
+              <h3>Try the demo</h3>
+              <p>Sign in as admin, teacher or accountant and look around. Nothing you do there is real.</p>
+            </li>
+            <li>
+              <h3>Set it up</h3>
+              <p>Whoever sets it up runs one setup command. It creates the database and the admin login in the madrasa's own account, in about 10 minutes.</p>
+            </li>
+            <li>
+              <h3>Add your staff</h3>
+              <p>The admin adds teachers and the accountant on the Staff page and gives each their login.</p>
+            </li>
+          </ol>
+          <div class="actions" style="margin-top: 24px">
+            <a class="btn p" data-demo href="#">Try the demo</a>
+          </div>
+        </div>
+      </section>
+      <section id="contact" hidden>
+        <div class="wrap">
+          <h2>Contact</h2>
+          <p class="muted">Questions, or want MadrasaOS set up for your madrasa? Send an email.</p>
+          <a class="btn" data-email href="#"></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>MadrasaOS</span>
+        <span class="urdu" lang="ur" dir="rtl">مدرسہ کا نظام، آسان</span>
+      </div>
+    </footer>
+
+    <script>
+      // The two settings for this page.
+      const DEMO_URL = 'https://madrasaos-demo.netlify.app'; // address of the demo app
+      const CONTACT_EMAIL = 'abc@gmail.com'; // placeholder: change to the real address. Empty = no Contact section.
+
+      for (const a of document.querySelectorAll('[data-demo]')) a.href = DEMO_URL;
+      if (CONTACT_EMAIL) {
+        const a = document.querySelector('[data-email]');
+        a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('MadrasaOS')}`;
+        a.textContent = CONTACT_EMAIL;
+        document.getElementById('contact').hidden = false;
+        const nav = document.querySelector('nav');
+        const link = Object.assign(document.createElement('a'), { href: '#contact', textContent: 'Contact' });
+        nav.insertBefore(link, nav.querySelector('[data-demo]'));
+      }
+    </script>
+  </body>
+</html>
