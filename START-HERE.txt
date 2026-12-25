@@ -7,7 +7,7 @@ can see it.
 
 You need:
   - A computer (Windows or Mac) with internet
-  - Node.js version 18 or newer: download the "LTS" version from https://nodejs.org
+  - Node.js version 22.12 or newer: download the "LTS" version from https://nodejs.org
     and install it (just click Next until it finishes)
 
 

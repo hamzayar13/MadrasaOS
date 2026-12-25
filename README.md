@@ -67,7 +67,7 @@ npm run preview    # serve the build at http://localhost:5181
 
 Everything is stored in the madrasa's **own** free Supabase account. Nothing is stored with the developer.
 
-**Needs:** a computer with [Node.js](https://nodejs.org) 18 or newer, and internet.
+**Needs:** a computer with [Node.js](https://nodejs.org) 22.12 or newer, and internet.
 
 ```bash
 npm install
